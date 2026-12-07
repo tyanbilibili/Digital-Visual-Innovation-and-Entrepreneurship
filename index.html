@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#2FB89A">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="description" content="听见画笔里的痛 · 儿童绘画情绪识别系统。通过画作识别住院患儿情绪，辅助医护精准干预。">
+<title>听见画笔里的痛</title>
+<link rel="stylesheet" href="css/app.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%232FB89A'/%3E%3Ctext x='50' y='66' font-size='46' text-anchor='middle'%3E%E2%9C%8F%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+
+<!-- ============ 角色入口 ============ -->
+<section class="view on" id="v-role">
+  <div class="role-wrap">
+    <div class="brand">
+      <div class="brand-logo">✏️</div>
+      <h1>听见画笔里的痛</h1>
+      <p>湖南省儿童医院 · 血液科艺术疗愈方案</p>
+    </div>
+    <div class="role-cards">
+      <button class="role-card kid" id="goPatient">
+        <span class="rc-icon">🎨</span>
+        <span>
+          <b>我是小画家</b>
+          <small>画一幅画，让我读懂你的心情</small>
+        </span>
+        <span class="arr">›</span>
+      </button>
+      <button class="role-card doc" id="goDoctor">
+        <span class="rc-icon">🩺</span>
+        <span>
+          <b>医护工作台</b>
+          <small>情绪风险看板 · 患儿档案管理</small>
+        </span>
+        <span class="arr">›</span>
+      </button>
+    </div>
+    <p class="role-note">
+      非医疗诊断类情绪观察工具 · 输出仅供临床辅助参考<br>
+      画作与分析数据仅保存在本机浏览器，不上传服务器
+    </p>
+  </div>
+</section>
+
+<!-- ============ 患儿端 ============ -->
+<section class="view" id="v-patient">
+  <header class="appbar">
+    <div>
+      <h2 id="pBarTitle">小画家</h2>
+      <div class="sub" id="pBarSub">今天也要开心画画呀</div>
+    </div>
+    <div class="grow"></div>
+    <button class="appbar-btn" id="pSwitchRole">切换身份</button>
+  </header>
+  <main class="appmain">
+    <div class="page on" id="p-home"></div>
+    <div class="page" id="p-archive"></div>
+    <div class="page" id="p-me"></div>
+  </main>
+  <nav class="tabbar" id="pTabs">
+    <button data-page="p-home" class="on"><span>🏠</span>首页</button>
+    <button data-page="p-archive"><span>📁</span>画册</button>
+    <button data-page="p-me"><span>👤</span>我的</button>
+  </nav>
+</section>
+
+<!-- ============ 医护端 ============ -->
+<section class="view" id="v-doctor">
+  <header class="appbar">
+    <div>
+      <h2 id="dBarTitle">医护工作台</h2>
+      <div class="sub" id="dBarSub">血液科情绪风险看板</div>
+    </div>
+    <div class="grow"></div>
+    <button class="appbar-btn ghost" id="dSwitchRole">切换身份</button>
+  </header>
+  <main class="appmain">
+    <div class="page on" id="d-board"></div>
+    <div class="page" id="d-patients"></div>
+    <div class="page" id="d-settings"></div>
+  </main>
+  <nav class="tabbar" id="dTabs">
+    <button data-page="d-board" class="on"><span>📊</span>看板</button>
+    <button data-page="d-patients"><span>👶</span>患儿</button>
+    <button data-page="d-settings"><span>⚙️</span>设置</button>
+  </nav>
+</section>
+
+<!-- ============ 分析中（全屏） ============ -->
+<section class="view" id="v-analyze">
+  <div class="ana-wrap">
+    <div class="ana-img">
+      <div class="ana-ring"></div>
+      <div class="ana-scan"></div>
+      <div id="anaArt"></div>
+    </div>
+    <div class="ana-steps" id="anaSteps">
+      <div class="ana-step"><span class="ic">1</span><span>读取画面<small>解析画作尺寸、构图与留白比例</small></span></div>
+      <div class="ana-step"><span class="ic">2</span><span>色彩心理学分析<small>冷 / 暖 / 暗色调占比与饱和度</small></span></div>
+      <div class="ana-step"><span class="ic">3</span><span>笔触与构图识别<small>涂改痕迹、力度、位置与大小</small></span></div>
+      <div class="ana-step"><span class="ic">4</span><span>多模态情绪推理<small id="anaEngine">匹配儿童情绪词库与干预话术</small></span></div>
+      <div class="ana-step"><span class="ic">5</span><span>生成疗愈建议<small>风险分级 · 医护话术 · 亲子贴士</small></span></div>
+    </div>
+    <div class="ana-bar"><i id="anaBar"></i></div>
+  </div>
+</section>
+
+<!-- ============ 报告页（全屏） ============ -->
+<section class="view" id="v-report">
+  <header class="appbar">
+    <button class="back-btn" id="repBack">←</button>
+    <div>
+      <h2 id="repTitle">画作情绪分析报告</h2>
+      <div class="sub" id="repSub"></div>
+    </div>
+    <div class="grow"></div>
+    <span class="badge green" id="repBadge">平稳</span>
+  </header>
+  <main class="appmain" style="padding-bottom:24px">
+    <div class="page on" id="repBody"></div>
+  </main>
+</section>
+
+<!-- ============ 患儿详情页（医护端） ============ -->
+<section class="view" id="v-patdetail">
+  <header class="appbar">
+    <button class="back-btn" id="pdBack">←</button>
+    <div>
+      <h2 id="pdTitle">患儿档案</h2>
+      <div class="sub" id="pdSub"></div>
+    </div>
+    <div class="grow"></div>
+    <button class="appbar-btn" id="pdEdit">编辑</button>
+  </header>
+  <main class="appmain" style="padding-bottom:24px">
+    <div class="page on" id="pdBody"></div>
+  </main>
+</section>
+
+<!-- ============ 相机 ============ -->
+<section class="view" id="v-cam">
+  <div class="cam-top">
+    <button id="camClose">✕</button>
+    <span>拍摄画作</span>
+    <span style="width:34px"></span>
+  </div>
+  <div class="cam-view">
+    <video id="camVideo" playsinline autoplay muted></video>
+    <div class="cam-guide"></div>
+  </div>
+  <div class="cam-foot">
+    <button class="shutter" id="camShot"><i></i></button>
+    <p>让整张画填满取景框，点白色快门</p>
+    <button class="cam-alt" id="camAlt">摄像头不可用？改用相册选择</button>
+  </div>
+</section>
+
+<!-- ============ 底部弹层（通用） ============ -->
+<div class="mask" id="sheetMask">
+  <div class="sheet" id="sheetBody"></div>
+</div>
+
+<div id="toast"></div>
+
+<input type="file" id="fileIn" accept="image/*" hidden>
+
+<script src="js/cv.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
